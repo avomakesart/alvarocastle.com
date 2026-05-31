@@ -13,13 +13,15 @@ type CreateMetaArgs = {
   robots?: string
 }
 
+const DEFAULT_OG_IMAGE = `${SITE_URL}/og/default.png`
+
 export function createMeta({
   lang = DEFAULT_LANG,
   title,
   description,
   path,
   siteName = 'Alvaro Castle',
-  image = `${SITE_URL}/og-image.png`,
+  image = DEFAULT_OG_IMAGE,
   type = 'website',
   robots = 'index, follow',
 }: CreateMetaArgs): MetaDescriptor[] {

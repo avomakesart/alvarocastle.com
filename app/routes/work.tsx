@@ -5,6 +5,7 @@ import { getWork } from '~/lib/graphql/queries/work'
 import { DEFAULT_LANG, getLocale, type SupportedLang } from '~/lib/lang'
 import { createMeta } from '~/lib/seo'
 import type { Route } from './+types/work'
+import { SITE_URL } from '~/lib/config'
 
 export async function loader({ params }: Route.LoaderArgs) {
   const locales = getLocale(params.lang)
@@ -27,6 +28,7 @@ export function meta({ matches, params, loaderData }: Route.MetaArgs) {
 
   const lang = rootData?.lang ?? params.lang ?? DEFAULT_LANG
   const siteTitle = loaderData.hero.pageTitle ?? 'Alvaro Castle'
+  const image = `${SITE_URL}/${lang}/og/writing.png`
 
   return createMeta({
     lang,
@@ -34,6 +36,7 @@ export function meta({ matches, params, loaderData }: Route.MetaArgs) {
     description: loaderData.hero.pageDescription ?? '',
     path: `/${lang}/work`,
     siteName: siteTitle,
+    image,
   })
 }
 

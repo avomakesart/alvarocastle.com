@@ -9,6 +9,7 @@ import { getWritingEntry } from '~/lib/graphql/queries/writing-details'
 import { DEFAULT_LANG, getLocale, type SupportedLang } from '~/lib/lang'
 import { createMeta } from '~/lib/seo'
 import type { Route } from './+types/writing-details'
+import { SITE_URL } from '~/lib/config'
 
 export async function loader({ params }: Route.LoaderArgs) {
   const locales = getLocale(params.lang)
@@ -49,6 +50,7 @@ export function meta({ matches, params, loaderData }: Route.MetaArgs) {
 
   const lang = rootData?.lang ?? params.lang ?? DEFAULT_LANG
   const siteTitle = loaderData.hero.title ?? 'Alvaro Castle'
+  const image = `${SITE_URL}/${lang}/og/writing/${loaderData.post?.slug}.png`
 
   return createMeta({
     lang,
@@ -56,6 +58,7 @@ export function meta({ matches, params, loaderData }: Route.MetaArgs) {
     description: loaderData.post?.excerpt ?? '',
     path: `/${lang}/work`,
     siteName: siteTitle,
+    image,
   })
 }
 

@@ -8,6 +8,7 @@ import { getWorkEntry } from '~/lib/graphql/queries/work-entry'
 import { createMeta } from '~/lib/seo'
 import { DEFAULT_LANG, getLocale, type SupportedLang } from '../lib/lang'
 import type { Route } from './+types/project-details'
+import { SITE_URL } from '~/lib/config'
 
 export async function loader({ params }: Route.LoaderArgs) {
   const locales = getLocale(params.lang)
@@ -24,6 +25,7 @@ export async function loader({ params }: Route.LoaderArgs) {
 
   return {
     backButtonLabel: workEntry.backButtonLabel,
+    slug: params.projectId,
     hero: {
       tag: workEntry?.tag ?? '',
       title: workEntry?.title ?? '',
@@ -54,6 +56,7 @@ export function meta({ matches, params, loaderData }: Route.MetaArgs) {
 
   const lang = rootData?.lang ?? params.lang ?? DEFAULT_LANG
   const siteTitle = `Alvaro Castle | ${loaderData.hero.title}`
+  const image = `${SITE_URL}/${lang}/og/writing/${loaderData.slug}.png`
 
   return createMeta({
     lang,
@@ -61,6 +64,7 @@ export function meta({ matches, params, loaderData }: Route.MetaArgs) {
     description: loaderData.hero.title,
     path: `/${lang}/work`,
     siteName: siteTitle,
+    image,
   })
 }
 

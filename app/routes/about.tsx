@@ -8,6 +8,7 @@ import { getAbout } from '~/lib/graphql/queries/about'
 import { DEFAULT_LANG, getLocale, type SupportedLang } from '~/lib/lang'
 import { createMeta } from '~/lib/seo'
 import type { Route } from './+types/about'
+import { SITE_URL } from '~/lib/config'
 
 export async function loader({ params }: Route.LoaderArgs) {
   const locale = getLocale(params.lang)
@@ -81,6 +82,7 @@ export function meta({ matches, params, loaderData }: Route.MetaArgs) {
 
   const lang = rootData?.lang ?? params.lang ?? DEFAULT_LANG
   const siteTitle = loaderData.pageTitle ?? 'Alvaro Castle'
+  const image = `${SITE_URL}/${lang}/og/about.png`
 
   return createMeta({
     lang,
@@ -88,6 +90,7 @@ export function meta({ matches, params, loaderData }: Route.MetaArgs) {
     description: loaderData.pageDescription ?? '',
     path: `/${lang}/about`,
     siteName: siteTitle,
+    image,
   })
 }
 

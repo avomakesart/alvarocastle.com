@@ -35,6 +35,7 @@ export function LanguageSwithcher({
     <Menu>
       <MenuTrigger render={<Button variant="outline" size="icon" />}>
         <LanguagesIcon />
+        <span className="sr-only">Switch language</span>
       </MenuTrigger>
       <MenuPopup>
         <MenuGroup>

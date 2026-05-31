@@ -18,6 +18,7 @@ import { createMeta } from '~/lib/seo'
 import type { Route } from './+types/contact'
 import type { ActionData, FieldErrors } from '~/lib/types'
 import { emailRegex, verifyTurnstile } from '~/lib/utils'
+import { SITE_URL } from '~/lib/config'
 
 export async function action({ request, params }: ActionFunctionArgs) {
   const form = await request.formData()
@@ -170,6 +171,7 @@ export function meta({ matches, params, loaderData }: Route.MetaArgs) {
 
   const lang = rootData?.lang ?? params.lang ?? DEFAULT_LANG
   const siteTitle = `Alvaro Castle | ${loaderData.page.pageTitle}`
+  const image = `${SITE_URL}/${lang}/og/contact.png`
 
   return createMeta({
     lang,
@@ -177,6 +179,7 @@ export function meta({ matches, params, loaderData }: Route.MetaArgs) {
     description: loaderData.page.pageDescription ?? '',
     path: `/${lang}/contact`,
     siteName: siteTitle,
+    image,
   })
 }
 
