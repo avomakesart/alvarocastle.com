@@ -41,9 +41,7 @@ function ExperienceItem({ company, role, logoUrl, dateRange }: ExperienceItem) {
             <img
               src={logoUrl}
               alt={`${company} logo`}
-              className={cn('size-6 h-auto dark:invert', {
-                'invert dark:invert-0': company === 'bol',
-              })}
+              className="size-6 h-auto dark:invert"
             />
           ) : (
             <CodeIcon className="size-6" />
